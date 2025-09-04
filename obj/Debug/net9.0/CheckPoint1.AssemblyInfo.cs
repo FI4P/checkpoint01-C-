@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CheckPoint1")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ab2a7b893860fc99513561f9fb9624c6db9e4929")]
 [assembly: System.Reflection.AssemblyProductAttribute("CheckPoint1")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CheckPoint1")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

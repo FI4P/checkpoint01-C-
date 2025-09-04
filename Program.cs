@@ -1,4 +1,6 @@
-﻿namespace CheckPoint1;
+﻿using System.Text;
+
+namespace CheckPoint1;
 
 internal static class Program
 {
@@ -28,34 +30,39 @@ internal static class Program
         
         
         Console.WriteLine("1. Testando DemonstrarTiposDados...");
-        // Exemplo: Console.WriteLine(DemonstrarTiposDados());
+        Console.WriteLine(DemonstrarTiposDados());
 
         Console.WriteLine("\n2. Testando CalculadoraBasica (SWITCH)...");
-        // Exemplo: Console.WriteLine(CalculadoraBasica(10, 5, '+'));
+        Console.WriteLine(CalculadoraBasica(10, 5, '+'));
 
         Console.WriteLine("\n3. Testando ValidarIdade (IF/ELSE)...");
-        // Exemplo: Console.WriteLine(ValidarIdade(25));
+        Console.WriteLine(ValidarIdade(25));
 
         Console.WriteLine("\n4. Testando ConverterString...");
-        // Exemplo: Console.WriteLine(ConverterString("123", "int"));
+        Console.WriteLine(ConverterString("123", "int"));
 
         Console.WriteLine("\n5. Testando ClassificarNota (SWITCH)...");
-        // Exemplo: Console.WriteLine(ClassificarNota(8.5));
+        Console.WriteLine(ClassificarNota(8.5));
 
         Console.WriteLine("\n6. Testando GerarTabuada (FOR)...");
-        // Exemplo: Console.WriteLine(GerarTabuada(5));
+        Console.WriteLine(GerarTabuada(5));
 
         Console.WriteLine("\n7. Testando JogoAdivinhacao (WHILE)...");
-        // Exemplo: Console.WriteLine(JogoAdivinhacao(50, new int[]{25, 75, 50}));
+        Console.WriteLine(JogoAdivinhacao(50, new int[]{25, 75, 50}));
 
         Console.WriteLine("\n8. Testando ValidarSenha (DO-WHILE)...");
-        // Exemplo: Console.WriteLine(ValidarSenha("MinhaSenh@123"));
+        Console.WriteLine(ValidarSenha("MinhaSenh@123"));
 
         Console.WriteLine("\n9. Testando AnalisarNotas (FOREACH)...");
-        // Exemplo: Console.WriteLine(AnalisarNotas(new double[]{8.5, 7.0, 9.2, 6.5, 10.0}));
-
+        Console.WriteLine(AnalisarNotas(new double[]{8.5, 7.0, 9.2, 6.5, 10.0}));
+        
+        
+        double[] vendas = { 1000, 500, 300 };
+        string[] categorias = { "A", "B", "A" };
+        double[] comissoes = { 10, 7, 5 };
+        string[] nomesCategorias = { "A", "B", "C" };
         Console.WriteLine("\n10. Testando ProcessarVendas (FOREACH múltiplo)...");
-        // Exemplo: Console.WriteLine(ProcessarVendas(...));
+        Console.WriteLine(ProcessarVendas(vendas,categorias,comissoes,nomesCategorias));
 
         Console.WriteLine("\n=== RESUMO: TODAS AS ESTRUTURAS FORAM TESTADAS ===");
         Console.WriteLine("✅ IF/ELSE: Testado na validação de idade");
@@ -83,8 +90,14 @@ internal static class Program
     {
         // TODO: Implementar
         // Exemplo de retorno: "Inteiro: 42, Decimal: 3.14, Booleano: True, Caractere: A, Texto: Olá"
-
-        throw new NotImplementedException("Implementar DemonstrarTiposDados");
+        int _integer = 10;
+        double _double = 10.00;
+        bool _bool = true;
+        char _char = 'A';
+        string _str = "Olá";
+        
+        return $"Inteiro: {_integer}, Decimal: {_double}, Booleano: {_bool}, Caractere: {_char}, Texto: {_str}";
+        
     }
 
     // =====================================================================
@@ -100,16 +113,28 @@ internal static class Program
     /// </summary>
     private static double CalculadoraBasica(double num1, double num2, char operador)
     {
-        // TODO: Implementar OBRIGATORIAMENTE usando SWITCH
-        // Exemplo de estrutura:
-        // switch (operador)
-        // {
-        //     case '+': return num1 + num2;
-        //     case '-': return num1 - num2;
-        //     // etc...
-        // }
+        double resultado = 0;
+        
+        switch (operador)
+        {
+            case '+':
+                resultado = num1 + num2;
+                break;
+            case '-':
+                resultado = num1 - num2;
+                break;
+            case '*':
+                resultado = num1 * num2;
+                break;
+            case '/':
+                resultado = num1 / num2;
+                break;
+            default:
+                resultado = num1 + num2;
+                break;
+        }
 
-        throw new NotImplementedException("Implementar CalculadoraBasica com SWITCH");
+        return resultado;
     }
 
     // =====================================================================
@@ -128,15 +153,16 @@ internal static class Program
     /// </summary>
     private static string ValidarIdade(int idade)
     {
-        // TODO: Implementar OBRIGATORIAMENTE usando IF/ELSE (não switch)
-        // Exemplo de estrutura:
-        // if (idade < 0 || idade > 120)
-        //     return "Idade inválida";
-        // else if (idade < 12)
-        //     return "Criança";
-        // Continue com else if...
-
-        throw new NotImplementedException("Implementar ValidarIdade com IF/ELSE");
+        if (idade < 0 || idade > 120)
+            return "Idade inválida"; 
+        if (idade < 12)
+            return "Criança";
+        if (idade >= 12 && idade < 18)
+            return "Adolescente";
+        if (idade >= 18 && idade <= 65)
+            return "Adulto";
+        
+        return "Idoso";
     }
 
     // =====================================================================
@@ -152,10 +178,31 @@ internal static class Program
     /// </summary>
     private static string ConverterString(string valor, string tipoDesejado)
     {
-        // TODO: Implementar conversões usando TryParse
-        // tipoDesejado pode ser: "int", "double", "bool"
-
-        throw new NotImplementedException("Implementar ConverterString");
+        if (tipoDesejado == "int")
+        {
+            if (int.TryParse(valor, out int resultadoInt))
+                return $"int: {resultadoInt}";
+            else
+                return "Conversão impossível para int";
+        }
+        else if (tipoDesejado == "double")
+        {
+            if (double.TryParse(valor, out double resultadoDouble))
+                return $"double: {resultadoDouble}";
+            else
+                return "Conversão impossível para double";
+        }
+        else if (tipoDesejado == "bool")
+        {
+            if (bool.TryParse(valor, out bool resultadoBool))
+                return $"bool: {resultadoBool}";
+            else
+                return "Conversão impossível para bool";
+        }
+        else
+        {
+            return "Tipo não suportado";
+        }
     }
 
     // =====================================================================
@@ -172,9 +219,36 @@ internal static class Program
     /// </summary>
     private static string ClassificarNota(double nota)
     {
-        // TODO: Implementar usando switch (pode usar switch expression se conhecer)
+        if (nota < 0.0 || nota > 10.0)
+            return "Nota inválida";
 
-        throw new NotImplementedException("Implementar ClassificarNota");
+        // Trunca a nota para inteiro
+        int parteInteira = (int)nota;
+
+        switch (parteInteira)
+        {
+            case 9:
+            case 10:
+                return "Excelente";
+
+            case 7:
+            case 8:
+                return "Bom";
+
+            case 5:
+            case 6:
+                return "Regular";
+
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+                return "Insuficiente";
+
+            default:
+                return "Nota inválida";
+        }
     }
 
     // =====================================================================
@@ -190,9 +264,17 @@ internal static class Program
     /// </summary>
     private static string GerarTabuada(int numero)
     {
-        // TODO: Implementar OBRIGATORIAMENTE com FOR
+        if (numero <= 0)
+            return "Número inválido";
 
-        throw new NotImplementedException("Implementar GerarTabuada com FOR");
+        StringBuilder sb = new StringBuilder();
+
+        for (int i = 1; i <= 10; i++)
+        {
+            sb.AppendLine($"{numero} x {i} = {numero * i}");
+        }
+
+        return sb.ToString().TrimEnd();
     }
 
     // =====================================================================
@@ -211,8 +293,34 @@ internal static class Program
     /// </summary>
     private static string JogoAdivinhacao(int numeroSecreto, int[] tentativas)
     {
-        // TODO: Implementar OBRIGATORIAMENTE com WHILE
-        // Exemplo: "Tentativa 1: 50 - muito baixo\nTentativa 2: 75 - muito alto\nTentativa 3: 63 - correto!"
+        StringBuilder sb = new StringBuilder();
+        int i = 0;
+
+        while (i < tentativas.Length)
+        {
+            int palpite = tentativas[i];
+            string resultado;
+
+            if (palpite == numeroSecreto)
+            {
+                resultado = "correto!";
+                sb.AppendLine($"Tentativa {i + 1}: {palpite} - {resultado}");
+                break; // para no acerto
+            }
+            else if (palpite < numeroSecreto)
+            {
+                resultado = "muito baixo";
+            }
+            else
+            {
+                resultado = "muito alto";
+            }
+
+            sb.AppendLine($"Tentativa {i + 1}: {palpite} - {resultado}");
+            i++;
+        }
+
+        return sb.ToString().TrimEnd();
 
         throw new NotImplementedException("Implementar JogoAdivinhacao com WHILE");
     }
@@ -234,10 +342,42 @@ internal static class Program
     /// </summary>
     private static string ValidarSenha(string senha)
     {
-        // TODO: Implementar OBRIGATORIAMENTE com DO-WHILE
-        // Use do-while para verificar cada critério da senha
+        List<string> erros = new List<string>();
 
-        throw new NotImplementedException("Implementar ValidarSenha com DO-WHILE");
+        bool temNumero = false;
+        bool temMaiuscula = false;
+        bool temEspecial = false;
+
+        string especiais = "!@#$%&*";
+
+        int i = 0;
+        if (string.IsNullOrEmpty(senha))
+            return "Senha inválida";
+
+        do
+        {
+            char c = senha[i];
+
+            if (char.IsDigit(c))
+                temNumero = true;
+            if (char.IsUpper(c))
+                temMaiuscula = true;
+            if (especiais.Contains(c))
+                temEspecial = true;
+
+            i++;
+        } while (i < senha.Length);
+
+        if (senha.Length < 8)
+            erros.Add("Mínimo de 8 caracteres");
+        if (!temNumero)
+            erros.Add("Pelo menos 1 número");
+        if (!temMaiuscula)
+            erros.Add("Pelo menos 1 letra maiúscula");
+        if (!temEspecial)
+            erros.Add("Pelo menos 1 caractere especial (!@#$%&*)");
+
+        return erros.Count == 0 ? "Senha válida" : string.Join(", ", erros);
     }
 
     // =====================================================================
@@ -255,10 +395,41 @@ internal static class Program
     /// </summary>
     private static string AnalisarNotas(double[] notas)
     {
-        // TODO: Implementar OBRIGATORIAMENTE com FOREACH
-        // Retorno exemplo: "Média: 7.5\nAprovados: 15\nMaior: 9.8\nMenor: 3.2\nA: 3, B: 4, C: 8, D: 2, F: 1"
+        if (notas == null || notas.Length == 0)
+            return "Nenhuma nota para analisar";
 
-        throw new NotImplementedException("Implementar AnalisarNotas com FOREACH");
+        double soma = 0;
+        int aprovados = 0;
+        double maior = double.MinValue;
+        double menor = double.MaxValue;
+
+        int faixaA = 0, faixaB = 0, faixaC = 0, faixaD = 0, faixaF = 0;
+
+        foreach (double nota in notas)
+        {
+            soma += nota;
+
+            if (nota >= 7.0)
+                aprovados++;
+
+            if (nota > maior) maior = nota;
+            if (nota < menor) menor = nota;
+
+            if (nota >= 9.0 && nota <= 10.0)
+                faixaA++;
+            else if (nota >= 8.0 && nota < 9.0)
+                faixaB++;
+            else if (nota >= 7.0 && nota < 8.0)
+                faixaC++;
+            else if (nota >= 5.0 && nota < 7.0)
+                faixaD++;
+            else
+                faixaF++;
+        }
+
+        double media = soma / notas.Length;
+
+        return $"Média: {media:F1}\nAprovados: {aprovados}\nMaior: {maior}\nMenor: {menor}\nA: {faixaA}, B: {faixaB}, C: {faixaC}, D: {faixaD}, F: {faixaF}";
     }
 
     // =====================================================================
@@ -278,10 +449,52 @@ internal static class Program
     /// </summary>
     private static string ProcessarVendas(double[] vendas, string[] categorias, double[] comissoes, string[] nomesCategorias)
     {
-        // TODO: Implementar com múltiplos FOREACH
-        // Exemplo: "Categoria A: Vendas R$ 1500,00, Comissão R$ 150,00\nCategoria B: Vendas R$ 800,00, Comissão R$ 56,00"
+        if (vendas == null || categorias == null || comissoes == null || nomesCategorias == null)
+            return "Dados inválidos";
 
-        throw new NotImplementedException("Implementar ProcessarVendas com FOREACH");
+        if (vendas.Length != categorias.Length)
+            return "Tamanho de arrays incompatível";
+
+        // Dicionário para acumular resultados por categoria
+        Dictionary<string, (double totalVendas, double totalComissao)> resultado = new();
+
+        // Percorre vendas e categorias
+        int i = 0;
+        foreach (double venda in vendas)
+        {
+            string categoria = categorias[i];
+
+            double percentual = 0;
+            int j = 0;
+            foreach (string nomeCat in nomesCategorias)
+            {
+                if (nomeCat == categoria)
+                {
+                    percentual = comissoes[j];
+                    break;
+                }
+                j++;
+            }
+
+            double valorComissao = venda * percentual / 100;
+
+            if (!resultado.ContainsKey(categoria))
+                resultado[categoria] = (0, 0);
+
+            var atual = resultado[categoria];
+            resultado[categoria] = (atual.totalVendas + venda, atual.totalComissao + valorComissao);
+
+            i++;
+        }
+
+        // Montar relatório
+        StringBuilder sb = new StringBuilder();
+        foreach (var item in resultado)
+        {
+            sb.AppendLine($"Categoria {item.Key}: Vendas R$ {item.Value.totalVendas:F2}, Comissão R$ {item.Value.totalComissao:F2}");
+        }
+
+        return sb.ToString().TrimEnd();
     }
 
     // =====================================================================

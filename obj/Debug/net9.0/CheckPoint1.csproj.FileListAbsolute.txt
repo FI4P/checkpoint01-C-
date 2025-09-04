@@ -1,0 +1,15 @@
+/Users/enzorodrigues/Developer/www/fiap/c#/3ESPR/checkpoints/CheckPoint1SLN/bin/Debug/net9.0/CheckPoint1
+/Users/enzorodrigues/Developer/www/fiap/c#/3ESPR/checkpoints/CheckPoint1SLN/bin/Debug/net9.0/CheckPoint1.deps.json
+/Users/enzorodrigues/Developer/www/fiap/c#/3ESPR/checkpoints/CheckPoint1SLN/bin/Debug/net9.0/CheckPoint1.runtimeconfig.json
+/Users/enzorodrigues/Developer/www/fiap/c#/3ESPR/checkpoints/CheckPoint1SLN/bin/Debug/net9.0/CheckPoint1.dll
+/Users/enzorodrigues/Developer/www/fiap/c#/3ESPR/checkpoints/CheckPoint1SLN/bin/Debug/net9.0/CheckPoint1.pdb
+/Users/enzorodrigues/Developer/www/fiap/c#/3ESPR/checkpoints/CheckPoint1SLN/obj/Debug/net9.0/CheckPoint1.GeneratedMSBuildEditorConfig.editorconfig
+/Users/enzorodrigues/Developer/www/fiap/c#/3ESPR/checkpoints/CheckPoint1SLN/obj/Debug/net9.0/CheckPoint1.AssemblyInfoInputs.cache
+/Users/enzorodrigues/Developer/www/fiap/c#/3ESPR/checkpoints/CheckPoint1SLN/obj/Debug/net9.0/CheckPoint1.AssemblyInfo.cs
+/Users/enzorodrigues/Developer/www/fiap/c#/3ESPR/checkpoints/CheckPoint1SLN/obj/Debug/net9.0/CheckPoint1.csproj.CoreCompileInputs.cache
+/Users/enzorodrigues/Developer/www/fiap/c#/3ESPR/checkpoints/CheckPoint1SLN/obj/Debug/net9.0/CheckPoint1.sourcelink.json
+/Users/enzorodrigues/Developer/www/fiap/c#/3ESPR/checkpoints/CheckPoint1SLN/obj/Debug/net9.0/CheckPoint1.dll
+/Users/enzorodrigues/Developer/www/fiap/c#/3ESPR/checkpoints/CheckPoint1SLN/obj/Debug/net9.0/refint/CheckPoint1.dll
+/Users/enzorodrigues/Developer/www/fiap/c#/3ESPR/checkpoints/CheckPoint1SLN/obj/Debug/net9.0/CheckPoint1.pdb
+/Users/enzorodrigues/Developer/www/fiap/c#/3ESPR/checkpoints/CheckPoint1SLN/obj/Debug/net9.0/CheckPoint1.genruntimeconfig.cache
+/Users/enzorodrigues/Developer/www/fiap/c#/3ESPR/checkpoints/CheckPoint1SLN/obj/Debug/net9.0/ref/CheckPoint1.dll
